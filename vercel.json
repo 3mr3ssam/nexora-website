@@ -33,5 +33,11 @@
       "source": "/(.*)"
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/download/nexora-1.0.0.apk",
+      "destination": "https://drive.google.com/uc?id=1SMLsI4ySVzI3_MlPW2cV287PWaGaXqj3&export=download"
+    }
+  ]
 }
