@@ -1,98 +1,37 @@
 # Nexora — Product Website
 
-An interactive English (LTR) product website for **Nexora**, the Android app that manages and splits a home internet quota fairly across the household. Fully static (HTML/CSS/JavaScript) with no framework, no build step, and no paid services — ready for free hosting on Vercel from a GitHub repository.
+Completely redesigned English (LTR) product website for **Nexora**, the Android home-internet quota app. Fully static (HTML/CSS/JavaScript), no framework, no build step, no paid services — ready for free hosting on Vercel from GitHub.
 
-## What's on the site
+## Design
 
-- Hero with Nexora's neon / glitch / graffiti identity and real app screenshots.
-- **Interactive quota simulator**: monthly quota, daily limit, household size, and renewal time, with download and network-switching actions that demonstrate ACTIVE, WARNING, BLOCKED, and RELEASED states.
-- Feature cards and a four-step "How it works" section.
-- Screenshot gallery with tabs, arrows, dots, and keyboard navigation: Welcome, Admin, Member, Usage, QR, Settings.
-- Privacy section, FAQ accordion, and an direct Nexora 1.0.0 APK download section.
-- Responsive layout for mobile, tablet, and desktop with no horizontal scrolling; `prefers-reduced-motion` support, skip link, and ARIA states for interactive controls.
-- SEO, Open Graph, Twitter Card, and `SoftwareApplication` structured data.
-- No external fonts, libraries, or images: the icon and screenshots are embedded as WebP data URIs in `assets.js`, so every repository file is UTF-8 text.
+- Based on the approved dark concept: calm spacious layout, huge typography, neon lime/cyan/magenta spray, glitch headings, graffiti tags and sticker cards.
+- **Dark mode is the default.** A sun/moon toggle in the header switches to a warm off-white light mode with the same movements in muted ink colors (no neon glow). The choice persists in `localStorage` (`nexora-theme`).
+- Phones show **real latest app screenshots** embedded in `assets-v100.js` (WebP data URIs, so the repo stays UTF-8 text for GitHub MCP pushes). The hero phone is integrated into the background; a second phone sits in the Daily Block section with a BLOCKED overlay.
+- Interactive quota simulator (monthly/daily/people sliders, download, renewal, home/other/mobile network switch), screenshot gallery with tabs/arrows/keyboard, FAQ accordion, responsive layout with no horizontal scrolling on phone or desktop.
 
-## Project structure
+## Download
 
-```text
-nexora-site/
-├── index.html      # Page content and structure
-├── styles.css      # Design, responsiveness, animations
-├── app.js          # Simulator, gallery tabs, FAQ, menu
-├── assets.js       # Icon and screenshots as WebP data URIs
-├── vercel.json     # Clean URLs, asset caching, security headers
-├── .gitignore
-└── README.md
-```
+All download buttons point to `/download/nexora-1.0.0.apk`, rewritten in `vercel.json` to the GitHub Release asset:
 
-## Local preview
-
-No packages to install:
-
-```bash
-cd nexora-site
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-Node.js alternative:
-
-```bash
-npx serve .
-```
-
-## Deploying on Vercel from GitHub
-
-1. Push the contents of this folder to the root of a GitHub repository (for example `nexora-website`).
-2. Go to [vercel.com](https://vercel.com) and sign in with GitHub. The **Hobby** plan is free and needs no card.
-3. Choose **Add New → Project**.
-4. Select the repository and click **Import**.
-5. Keep the settings as follows:
-   - **Framework Preset:** `Other`
-   - **Root Directory:** `./`
-   - **Build Command:** empty
-   - **Output Directory:** empty
-   - **Install Command:** empty
-6. Click **Deploy** and wait for it to finish.
-7. You will get a URL like `https://nexora-quota.vercel.app`. The project name you choose becomes the subdomain.
-8. After that, every push to the main branch redeploys automatically.
-
-> If the site lives in a subfolder of a larger repository, select that folder as the **Root Directory** during import.
-
-## Optional Vercel CLI deploy
-
-```bash
-npm i -g vercel
-cd nexora-site
-vercel
-vercel --prod
-```
-
-## Nexora 1.0.0 download and GitHub Release
-
-The website displays **version 1.0.0** and every download button points directly to:
-
-```text
 https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk
-```
 
-Clicking a download button starts the APK download immediately. The site does not send visitors to an external file host or a release page.
+Version shown everywhere is **1.0.0**.
 
-### Publish the APK asset
+## Files
 
-1. Rename the production APK to exactly `nexora-1.0.0.apk`.
-2. Open `https://github.com/3mr3ssam/nexora-website/releases`.
-3. Choose **Draft a new release**.
-4. Create/select tag `v1.0.0`, title it `Nexora 1.0.0`, and add release notes.
-5. Attach `nexora-1.0.0.apk` as a release asset. Do not commit the APK to the repository.
-6. Publish the release, then click **Download Nexora 1.0.0** on the website and verify the file downloads directly.
-7. For a later version, update the displayed version, tag, asset filename, JSON-LD `softwareVersion`/`downloadUrl`, and every download button together.
+- `index.html` — page structure and copy
+- `styles.css` — dark/light themes and responsive design
+- `app.js` — theme toggle, mobile menu, simulator, gallery
+- `assets-v100.js` — embedded real screenshots/icon (do not edit by hand; regenerate if screenshots change, and bump the filename to cache-bust)
+- `vercel.json` — clean URLs, security headers, asset caching, direct-download rewrite
 
-## Notes
+## Deploy on Vercel (free)
 
-- The simulator illustrates how Nexora works; it does not measure the visitor's real usage.
-- The site never mentions speed limiting: the current product is **BLOCK only**.
-- No environment variables, keys, or external services are required.
-- Open Graph/Twitter images do not use data URIs because sharing platforms do not read them reliably; add a hosted share image with an absolute URL after deployment if needed.
+1. Push this folder to GitHub.
+2. In Vercel: Add New → Project → Import the repository.
+3. Framework Preset: **Other**. Leave Build Command, Install Command and Output Directory empty.
+4. Deploy. Every later push to `main` redeploys automatically.
+
+## Updating the APK
+
+Publish a new GitHub Release with the asset named exactly `nexora-<version>.apk`, then update the version text in `index.html`, the rewrite destination in `vercel.json`, and this README.
