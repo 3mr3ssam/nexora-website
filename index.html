@@ -9,7 +9,7 @@
 <meta property="og:description" content="Everyone gets their share. No leeching, no surprises.">
 <meta property="og:type" content="website">
 <script>try{var t=localStorage.getItem('nexora-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261223-0123">
+<link rel="stylesheet" href="styles.css?v=20261223-0126">
 <script src="assets-v100.js"></script>
 <script src="assets-light.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexora","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8+","softwareVersion":"1.0.0","downloadUrl":"/download/nexora-1.0.0.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
@@ -17,9 +17,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="Nexora home"><img data-asset="icon" alt=""><span>NEX<b>O</b>RA</span></a>
+  <a class="brand" href="#top" aria-label="Nexora home"><img data-asset="icon" alt=""><span>N E X O R A.</span></a>
   <nav class="main-nav" aria-label="Main">
-    <a href="#overview">Overview</a><a href="#features">Features</a><a href="#block">Daily Block</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a>
+    <a class="active" href="#overview">Overview</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
     <span class="version-pill">v1.0.0</span>
@@ -29,48 +29,33 @@
   </div>
 </header>
 <div id="mobileMenu" class="mobile-menu" hidden>
-  <a href="#overview">Overview</a><a href="#features">Features</a><a href="#block">Daily Block</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a>
+  <a class="active" href="#overview">Overview</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a>
   <a href="/download/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download Nexora 1.0.0</a>
 </div>
 <main id="main">
-<section class="hero" id="top">
-  <div class="spray spray-a" aria-hidden="true"></div><div class="spray spray-b" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="dot"></span> FOR ANDROID · HOME INTERNET QUOTA</p>
-      <h1>YOUR HOME<br>INTERNET<br><span class="lime">QUOTA,</span> <span class="cyan">LIVE.</span></h1>
-      <p class="hand hand-hero" aria-hidden="true">stay connected —</p>
-      <p class="hand hand-pocket" aria-hidden="true">in your pocket →</p>
-      <p class="lede">Nexora keeps your home internet usage clear, calm and under control — track remaining data, see your cycle at a glance, and never hit the limit unexpectedly again.</p>
-      <div class="hero-cta">
-        <a class="btn btn-large" href="/download/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download for Android <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#features">Explore features</a>
-      </div>
-      <p class="micro">Free · Version 1.0.0 · Android 8+</p>
-      <ul class="trust-row"><li>Lightweight &amp; private</li><li>Real-time sync</li><li>No ads. No bloat.</li></ul>
-      <div class="hero-stats">
-        <div><strong>30 GB</strong><span>Monthly plan example</span></div>
-        <div><strong>1 GB</strong><span>Daily limit example</span></div>
-        <div><strong>00:00</strong><span>Your renewal hour</span></div>
-      </div>
-    </div>
-    <div class="hero-visual reveal" aria-label="Nexora app on a phone">
-      <div class="graffiti-word" aria-hidden="true">NEXORA</div>
-      <div class="phone phone-hero"><img data-asset="member" alt="Real Nexora member dashboard screenshot showing quota remaining"></div>
-      <div class="float-card fc-1"><strong>Quota updated</strong><span>Counting on home Wi-Fi only</span></div>
-      <div class="float-card fc-2"><strong>80% used soon</strong><span>Warning before the limit</span></div>
-      <div class="float-card fc-3"><strong>Home Wi-Fi</strong><span>Other networks stay free</span></div>
-      <span class="sticker sticker-drop" aria-hidden="true">v1.0.0<br>DROP</span>
-    </div>
-  </div>
-  <div class="wrap feature-strip" id="overview">
-    <article><span class="ficon lime-bg">◐</span><div><h3>Live quota ring</h3><p>A clear view of what's left — no guesswork.</p></div></article>
-    <article><span class="ficon cyan-bg">⚡</span><div><h3>Smart alerts</h3><p>Get notified at 80% and 90% before you run low.</p></div></article>
-    <article><span class="ficon magenta-bg">▥</span><div><h3>Cycle insights</h3><p>Daily usage, trends and your pace at a glance.</p></div></article>
-    <article><span class="ficon lime-bg">⛨</span><div><h3>Private by design</h3><p>Your data stays on your device. No tracking.</p></div></article>
-  </div>
-</section>
-
+<section class="hero" id="top"><div class="hero-inner">
+<div class="hero-copy">
+<p class="eyebrow"><i></i> FOR <b>ANDROID</b> · HOME INTERNET QUOTA</p>
+<h1><span>YOUR HOME</span><span class="slash">INTERNET</span><span><em>QUOTA,</em> <strong>LIVE.</strong></span></h1>
+<p class="hand stay">stay<br>connected —</p><p class="hand pocket">in your pocket →</p>
+<p class="lede">Nexora keeps your home internet usage clear, calm and under control — track remaining data, see your cycle at a glance, and never hit the limit unexpectedly again.</p>
+<div class="hero-cta"><a class="btn btn-large" href="/download/nexora-1.0.0.apk" download="nexora-1.0.0.apk"><span class="android">🤖</span><span>Download for Android<small>Free · Version 1.0.0</small></span><b>→</b></a><a class="btn btn-ghost" href="#features">↻&nbsp; Explore features</a></div>
+<ul class="trust-row"><li>🛡 Lightweight &amp; private</li><li>⚡ Real-time sync</li><li>◎ No ads. No bloat.</li></ul>
+<div class="hero-stats"><div><strong>250 GB</strong><span>Monthly plan example</span></div><div><strong>24 days</strong><span>Left in cycle</span></div><div><strong>4.9 ★</strong><span>Early user rating</span><small>★★★★★</small></div></div>
+</div>
+<div class="hero-visual" aria-label="Nexora app on a phone">
+<div class="spray-art" aria-hidden="true"><span class="graffiti">NEXORA</span><span class="x x1">×</span><span class="x x2">×</span><span class="plus p1">+</span><span class="plus p2">+</span><span class="plus p3">+</span></div>
+<div class="phone phone-hero"><img data-asset="member" alt="Real Nexora member dashboard screenshot"></div>
+<div class="float-card fc-1"><span class="fc-icon">◐</span><div><strong>Quota updated</strong><span>2 minutes ago</span></div></div>
+<div class="float-card fc-3"><span class="fc-icon cyan">≋</span><div><strong>HomeNet_5G</strong><span>142 Mbps · Stable <i></i></span></div></div>
+<div class="float-card fc-2"><div><strong><b>⚠</b> 80% used soon</strong><span>You'll reach limit in ~6 days</span><em><i></i></em></div></div>
+</div></div>
+<div class="feature-strip" id="overview">
+<article><span class="ficon lime-bg">◐</span><div><h3>Live quota ring</h3><p>A clear, glowing view of what's left — no guesswork.</p></div></article>
+<article><span class="ficon cyan-bg">⚡</span><div><h3>Smart alerts</h3><p>Get notified before you run low. Stay in control.</p></div></article>
+<article><span class="ficon magenta-bg">▥</span><div><h3>Cycle insights</h3><p>See daily usage, trends and your pace at a glance.</p></div></article>
+<article><span class="ficon lime-bg">🛡</span><div><h3>Private by design</h3><p>Your data stays on your device. No tracking.</p></div></article>
+<a class="made" href="#features">MADE FOR HOME NETWORKS <span>→</span></a></div></section>
 <section class="section" id="simulator">
   <div class="wrap">
     <p class="section-tag">// TRY IT</p>
@@ -156,23 +141,19 @@
   </div>
 </section>
 
-<section class="section how">
-  <div class="wrap">
-    <p class="section-tag">// HOW IT WORKS</p>
-    <h2>From download to data in seconds.</h2>
-    <div class="how-grid">
-      <article><b>01</b><h3>Create a room</h3><p>The admin creates a room on the home Wi-Fi and sets quotas.</p></article>
-      <article><b>02</b><h3>Join by QR</h3><p>Members scan the QR code or type the join code. Admin approves.</p></article>
-      <article><b>03</b><h3>Use normally</h3><p>Nexora counts home usage quietly and warns at 80% and 90%.</p></article>
-      <article><b>04</b><h3>Limit = block</h3><p>Quota ends, home internet blocks. Renewal brings it back.</p></article>
-    </div>
-    <div class="privacy panel">
-      <h3>No account. No server. No tracking.</h3>
-      <p>Nexora syncs over your own home network, stores data on the devices, and the local block never sends your traffic anywhere. The app itself does not consume your quota.</p>
-    </div>
-  </div>
-</section>
-
+<section class="how" id="how"><div class="how-inner"><div class="how-left">
+<p class="how-tag">HOW IT WORKS</p><h2>From download to data in seconds.</h2>
+<p class="how-lede">Set your plan once. Nexora does the rest — refreshing your quota and keeping you ahead of the limit.</p>
+<div class="how-steps">
+<article><b class="lime-ring">01</b><h3>Install &amp; sign in</h3><p>Download Nexora v1.0.0 for Android.</p></article>
+<article><b class="cyan-ring">02</b><h3>Connect your plan</h3><p>Enter your quota, cycle and provider.</p></article>
+<article><b class="magenta-ring">03</b><h3>Track in real time</h3><p>Watch your ring update automatically.</p><a href="#simulator">See how it works →</a></article></div></div>
+<div class="dash" aria-label="Nexora quota dashboard preview">
+<div class="dash-card remain"><span>Remaining</span><strong>170 GB</strong><small>of 250 GB</small><em><i></i></em></div>
+<div class="dash-card days"><p><span>Today</span><b>6.1 GB</b></p><em class="limebar"><i style="width:78%"></i></em><p><span>Yesterday</span><b>4.8 GB</b></p><em class="cyanbar"><i style="width:58%"></i></em><p><span>This week</span><b>23.4 GB</b></p><em class="magentabar"><i style="width:86%"></i></em></div>
+<div class="dash-card alert"><span class="bell">🔔</span><strong>Low quota alert</strong><small>At 80% · Notify me</small><span class="switch"><i></i></span></div>
+<div class="dash-spray" aria-hidden="true"></div></div></div>
+<div class="privacy"><h3>No account. No server. No tracking.</h3><p>Nexora syncs over your own home network, stores data on the devices, and the local block never sends your traffic anywhere. The app itself does not consume your quota.</p></div></section>
 <section class="section" id="faq">
   <div class="wrap narrow">
     <p class="section-tag">// FAQ</p>
@@ -207,6 +188,6 @@
   </div>
 </footer>
 <a class="mobile-download" href="/download/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download Nexora 1.0.0</a>
-<script src="app.js?v=20261223-0123"></script>
+<script src="app.js?v=20261223-0126"></script>
 </body>
 </html>
