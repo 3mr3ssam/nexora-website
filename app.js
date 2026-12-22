@@ -2,13 +2,18 @@
   "use strict";
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-  const assets = window.NEXORA_ASSETS || {};
-  $$("[data-asset]").forEach(img => { const k = img.dataset.asset; if (assets[k]) img.src = assets[k]; });
+  const assetsDark = window.NEXORA_ASSETS || {};
+  const assetsLight = window.NEXORA_ASSETS_LIGHT || {};
+  let assets = assetsDark;
+  const paintAssets = () => $$("[data-asset]").forEach(img => { const k = img.dataset.asset; if (assets[k]) img.src = assets[k]; });
 
   // Theme: dark default, sun/moon toggle, persisted.
   const toggle = $("#themeToggle");
   const applyTheme = theme => {
     document.documentElement.dataset.theme = theme;
+    assets = theme === "light" ? assetsLight : assetsDark;
+    paintAssets();
+    try { if (screens.length) show(idx); } catch(e) {}
     const light = theme === "light";
     toggle.setAttribute("aria-pressed", String(light));
     toggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
