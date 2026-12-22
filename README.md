@@ -6,7 +6,7 @@ Completely redesigned English (LTR) product website for **Nexora**, the Android 
 
 - Based on the approved dark concept: calm spacious layout, huge typography, neon lime/cyan/magenta spray, glitch headings, graffiti tags and sticker cards.
 - **Dark mode is the default.** A sun/moon toggle in the header switches to a warm off-white light mode with the same movements in muted ink colors (no neon glow). The choice persists in `localStorage` (`nexora-theme`).
-- Phones show **real latest app screenshots** embedded in `assets-v100.js` (dark) with derived warm light-mode variants in `assets-light.js` that swap in with the theme toggle (WebP data URIs, so the repo stays UTF-8 text for GitHub MCP pushes). The hero phone is integrated into the background; a second phone sits in the Daily Block section with a BLOCKED overlay.
+- Phones show **real latest app screenshots** embedded in `assets-v100.js` (dark) with derived warm light-mode variants in `assets-light.js` that swap in with the theme toggle (WebP data URIs, so the repo stays UTF-8 text for GitHub MCP pushes). The hero phone uses `assets-hero.js`: a clean crop of the real member dashboard with the permissions-warning card spliced out (dark original + light variant, no UI redrawn), so the full NEXORA graffiti tag stays visible beside it. A second phone sits in the Daily Block section with a BLOCKED overlay.
 - Interactive quota simulator (monthly/daily/people sliders, download, renewal, home/other/mobile network switch), screenshot gallery with tabs/arrows/keyboard, FAQ accordion, responsive layout with no horizontal scrolling on phone or desktop.
 
 ## Download
@@ -24,6 +24,7 @@ Version shown everywhere is **1.0.0**.
 - `app.js` — theme toggle, mobile menu, simulator, gallery
 - `assets-v100.js` — embedded real screenshots/icon (do not edit by hand; regenerate if screenshots change, and bump the filename to cache-bust)
 - `assets-light.js` — light-mode variants derived from the same real screenshots (regenerate together with `assets-v100.js`)
+- `assets-hero.js` — hero phone crop of the member dashboard without the permissions-warning card, dark + light (kept separate so the immutable-cached `assets-v100.js` never changes)
 - `vercel.json` — clean URLs, security headers, asset caching, direct-download rewrite
 
 ## Deploy on Vercel (free)

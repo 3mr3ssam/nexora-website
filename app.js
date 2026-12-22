@@ -4,6 +4,10 @@
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const assetsDark = window.NEXORA_ASSETS || {};
   const assetsLight = window.NEXORA_ASSETS_LIGHT || {};
+  // Clean hero crop (no permissions warning); falls back to the full member shot.
+  const heroAssets = window.NEXORA_HERO || {};
+  assetsDark.heroMember = heroAssets.dark || assetsDark.member;
+  assetsLight.heroMember = heroAssets.light || assetsLight.member;
   let assets = assetsDark;
   const paintAssets = () => $$("[data-asset]").forEach(img => { const k = img.dataset.asset; if (assets[k]) img.src = assets[k]; });
 
