@@ -23,12 +23,12 @@
   <script src="assets.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexora","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8+","description":"An Android app that manages and splits a home internet quota fairly across the household.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"downloadUrl":"https://drive.google.com/uc?id=1BTEadcdDWqQIqWpja5gXCq5sZkI8caOk&export=download"}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexora","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8+","softwareVersion":"1.0.0","description":"An Android app that manages and splits a home internet quota fairly across the household.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"downloadUrl":"https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk"}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div><div class="spray spray-a" aria-hidden="true"></div><div class="spray spray-b" aria-hidden="true"></div><div class="scanlines" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap nav-shell">
       <a class="brand" href="#top" aria-label="Nexora — Home">
@@ -44,18 +44,18 @@
         <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-small nav-download" href="#download">Get the app</a>
+      <a class="btn btn-small nav-download" href="https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Get v1.0.0</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-copy reveal is-visible">
-        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Home internet… but fair</p>
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Version 1.0.0 is live — home internet, but fair</p>
         <h1 id="hero-title">Everyone gets <span class="glitch lime" data-text="their quota">their quota</span><br>and nobody burns <span class="cyan">the home internet</span></h1>
         <p class="lead">Nexora splits your home internet across the household: a monthly quota plus a daily limit that renews at the time you choose. Usage counts on your home Wi-Fi only, and when a quota runs out, the internet stops on that device only — then comes back by itself at renewal.</p>
         <div class="cta-row">
-          <a class="btn" href="https://drive.google.com/uc?id=1BTEadcdDWqQIqWpja5gXCq5sZkI8caOk&amp;export=download">Download Nexora for Android <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download Nexora 1.0.0 for Android <span aria-hidden="true">↓</span></a>
           <a class="btn ghost" href="#simulator">Try the simulator</a>
         </div>
         <ul class="trust-list" aria-label="Quick benefits">
@@ -75,7 +75,7 @@
         <figure class="phone phone-front"><img data-asset="welcome" width="620" height="1358" alt="Nexora welcome screen"></figure>
         <div class="floating-card card-block" aria-hidden="true"><span>●</span><div><b>BLOCK</b><small>When the quota ends</small></div></div>
         <div class="floating-card card-home" aria-hidden="true"><span>⌂</span><div><b>Home Wi-Fi</b><small>Counting happens here only</small></div></div>
-        <p class="graffiti" aria-hidden="true">quota_// NEX</p>
+        <p class="graffiti" aria-hidden="true">quota_// NEX</p><div class="sticker sticker-v" aria-hidden="true">v1.0.0<br><span>DROP</span></div><div class="sticker sticker-block" aria-hidden="true">NO<br>LEECHING</div>
       </div>
     </section>
 
@@ -290,11 +290,11 @@
     <section class="section wrap" id="download" aria-labelledby="download-title">
       <div class="download-panel reveal">
         <img data-asset="icon" width="112" height="112" alt="Nexora icon">
-        <p class="kicker">Ready to start?</p>
+        <p class="kicker">Nexora version 1.0.0 — ready to start?</p>
         <h2 id="download-title">Split the internet fairly, starting today</h2>
         <p>Download Nexora and install it on the admin phone and the household devices. For manual installs, Android may ask you to allow installing from your browser or file manager.</p>
-        <a class="btn btn-large" href="https://drive.google.com/uc?id=1BTEadcdDWqQIqWpja5gXCq5sZkI8caOk&amp;export=download">Download APK — version 2.4.6 <span aria-hidden="true">↓</span></a>
-        <p class="fine-print">Android 8+ • One full package for every device • No account</p>
+        <a class="btn btn-large" href="https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download Nexora 1.0.0 APK <span aria-hidden="true">↓</span></a>
+        <p class="fine-print">Version 1.0.0 • Android 8+ • One full package for every device • No account</p>
       </div>
     </section>
   </main>
@@ -307,7 +307,7 @@
     </div>
   </footer>
 
-  <a class="mobile-download" href="#download">Get Nexora</a>
+  <a class="mobile-download" href="https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk" download="nexora-1.0.0.apk">Download Nexora 1.0.0</a>
   <script>
     document.querySelectorAll("[data-asset]").forEach((el) => { el.src = window.NEXORA_ASSETS[el.dataset.asset]; });
     document.querySelectorAll("[data-asset-href]").forEach((el) => { el.href = window.NEXORA_ASSETS[el.dataset.assetHref]; });

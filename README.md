@@ -8,7 +8,7 @@ An interactive English (LTR) product website for **Nexora**, the Android app tha
 - **Interactive quota simulator**: monthly quota, daily limit, household size, and renewal time, with download and network-switching actions that demonstrate ACTIVE, WARNING, BLOCKED, and RELEASED states.
 - Feature cards and a four-step "How it works" section.
 - Screenshot gallery with tabs, arrows, dots, and keyboard navigation: Welcome, Admin, Member, Usage, QR, Settings.
-- Privacy section, FAQ accordion, and an APK download section.
+- Privacy section, FAQ accordion, and an direct Nexora 1.0.0 APK download section.
 - Responsive layout for mobile, tablet, and desktop with no horizontal scrolling; `prefers-reduced-motion` support, skip link, and ARIA states for interactive controls.
 - SEO, Open Graph, Twitter Card, and `SoftwareApplication` structured data.
 - No external fonts, libraries, or images: the icon and screenshots are embedded as WebP data URIs in `assets.js`, so every repository file is UTF-8 text.
@@ -70,16 +70,25 @@ vercel
 vercel --prod
 ```
 
-## Updating the download link
+## Nexora 1.0.0 download and GitHub Release
 
-The download button currently points to the **2.4.6** APK on Google Drive. For a new release:
+The website displays **version 1.0.0** and every download button points directly to:
 
-1. Find the current Drive link in `index.html` and replace it in the download buttons and JSON-LD data.
-2. Update the visible version number in the download section.
-3. If the app UI changed, regenerate `assets.js` from new WebP screenshots as data URIs; do not add binary image files to the repository.
-4. Push to GitHub and Vercel redeploys automatically.
+```text
+https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk
+```
 
-When Nexora ships on Google Play, replace the APK link with the store link and update the manual-install copy.
+Clicking a download button starts the APK download immediately. The site does not send visitors to an external file host or a release page.
+
+### Publish the APK asset
+
+1. Rename the production APK to exactly `nexora-1.0.0.apk`.
+2. Open `https://github.com/3mr3ssam/nexora-website/releases`.
+3. Choose **Draft a new release**.
+4. Create/select tag `v1.0.0`, title it `Nexora 1.0.0`, and add release notes.
+5. Attach `nexora-1.0.0.apk` as a release asset. Do not commit the APK to the repository.
+6. Publish the release, then click **Download Nexora 1.0.0** on the website and verify the file downloads directly.
+7. For a later version, update the displayed version, tag, asset filename, JSON-LD `softwareVersion`/`downloadUrl`, and every download button together.
 
 ## Notes
 
