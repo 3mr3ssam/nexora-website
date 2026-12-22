@@ -1,67 +1,67 @@
-# Nexora — موقع المنتج
+# Nexora — Product Website
 
-موقع عربي RTL تفاعلي لتطبيق **Nexora** لإدارة وتقسيم كوتا إنترنت البيت. الموقع ثابت بالكامل (HTML/CSS/JavaScript) بدون إطار عمل أو خطوة بناء أو خدمات مدفوعة، وجاهز للنشر المجاني على Vercel من مستودع GitHub.
+An interactive English (LTR) product website for **Nexora**, the Android app that manages and splits a home internet quota fairly across the household. Fully static (HTML/CSS/JavaScript) with no framework, no build step, and no paid services — ready for free hosting on Vercel from a GitHub repository.
 
-## ما يحتويه الموقع
+## What's on the site
 
-- Hero بهوية Nexora النيون/الجليتش/الجرافيتي وصور حقيقية من التطبيق.
-- **محاكاة كوتا تفاعلية**: كوتا شهرية وحد يومي وعدد أفراد وساعة تجديد، مع تجربة تنزيل بيانات وتبديل شبكة البيت/شبكة أخرى/بيانات موبايل لعرض حالات ACTIVE وBLOCKED وRELEASED.
-- بطاقات مميزات وشرح «بيشتغل إزاي؟» في 4 خطوات.
-- معرض شاشات بتبويبات قابلة للتنقل باللمس ولوحة المفاتيح: البداية، الأدمن، العضو، الاستخدام، QR، الإعدادات.
-- قسم خصوصية وأسئلة شائعة Accordion وقسم تحميل APK.
-- تصميم متجاوب للموبايل والتابلت وسطح المكتب، ودعم تقليل الحركة `prefers-reduced-motion`، وروابط تخطي وARIA للحالات التفاعلية.
-- SEO وOpen Graph وTwitter Card وبيانات منظمة `SoftwareApplication`.
-- لا خطوط أو مكتبات أو صور خارجية؛ الأيقونة وصور الشاشات مضمّنة كـ WebP data URIs داخل `assets.js` حتى تكون كل ملفات المستودع نصية UTF-8 وقابلة للرفع عبر GitHub MCP.
+- Hero with Nexora's neon / glitch / graffiti identity and real app screenshots.
+- **Interactive quota simulator**: monthly quota, daily limit, household size, and renewal time, with download and network-switching actions that demonstrate ACTIVE, WARNING, BLOCKED, and RELEASED states.
+- Feature cards and a four-step "How it works" section.
+- Screenshot gallery with tabs, arrows, dots, and keyboard navigation: Welcome, Admin, Member, Usage, QR, Settings.
+- Privacy section, FAQ accordion, and an APK download section.
+- Responsive layout for mobile, tablet, and desktop with no horizontal scrolling; `prefers-reduced-motion` support, skip link, and ARIA states for interactive controls.
+- SEO, Open Graph, Twitter Card, and `SoftwareApplication` structured data.
+- No external fonts, libraries, or images: the icon and screenshots are embedded as WebP data URIs in `assets.js`, so every repository file is UTF-8 text.
 
-## بنية المشروع
+## Project structure
 
 ```text
 nexora-site/
-├── index.html      # محتوى الصفحة وبنيتها
-├── styles.css      # التصميم والاستجابة والحركات
-├── app.js          # المحاكاة والتبويبات والأسئلة والقائمة
-├── assets.js       # أيقونة وصور شاشات WebP مضمّنة كـ data URIs
-├── vercel.json     # روابط نظيفة وكاش ملف الصور المضمّنة وترويسات أمان
+├── index.html      # Page content and structure
+├── styles.css      # Design, responsiveness, animations
+├── app.js          # Simulator, gallery tabs, FAQ, menu
+├── assets.js       # Icon and screenshots as WebP data URIs
+├── vercel.json     # Clean URLs, asset caching, security headers
 ├── .gitignore
 └── README.md
 ```
 
-## المعاينة المحلية
+## Local preview
 
-لا تحتاج تثبيت أي حزمة:
+No packages to install:
 
 ```bash
 cd nexora-site
 python3 -m http.server 8000
 ```
 
-ثم افتح `http://localhost:8000`.
+Then open `http://localhost:8000`.
 
-بديل Node.js:
+Node.js alternative:
 
 ```bash
 npx serve .
 ```
 
-## النشر على Vercel من GitHub
+## Deploying on Vercel from GitHub
 
-1. أنشئ مستودعًا جديدًا على GitHub، مثلًا باسم `nexora-site`، وارفع محتويات هذا المجلد إلى جذر المستودع.
-2. ادخل [vercel.com](https://vercel.com) وسجّل الدخول بحساب GitHub. خطة **Hobby** مجانية ولا تتطلب بطاقة.
-3. اختر **Add New → Project**.
-4. اختر مستودع `nexora-site` ثم **Import**.
-5. اترك الإعدادات كما يلي:
+1. Push the contents of this folder to the root of a GitHub repository (for example `nexora-website`).
+2. Go to [vercel.com](https://vercel.com) and sign in with GitHub. The **Hobby** plan is free and needs no card.
+3. Choose **Add New → Project**.
+4. Select the repository and click **Import**.
+5. Keep the settings as follows:
    - **Framework Preset:** `Other`
-   - **Root Directory:** `./` إذا كانت ملفات الموقع في جذر المستودع
-   - **Build Command:** فارغ
-   - **Output Directory:** فارغ
-   - **Install Command:** فارغ
-6. اضغط **Deploy** وانتظر اكتمال النشر.
-7. سيظهر رابط مثل `https://nexora-site.vercel.app`. يمكنك تغيير اسم المشروع من إعدادات Vercel إذا كان الاسم متاحًا.
-8. بعد ذلك، كل `push` إلى الفرع الرئيسي في GitHub ينشر تحديثًا جديدًا تلقائيًا على Vercel.
+   - **Root Directory:** `./`
+   - **Build Command:** empty
+   - **Output Directory:** empty
+   - **Install Command:** empty
+6. Click **Deploy** and wait for it to finish.
+7. You will get a URL like `https://nexora-quota.vercel.app`. The project name you choose becomes the subdomain.
+8. After that, every push to the main branch redeploys automatically.
 
-> إذا وضعت الموقع داخل مجلد فرعي في مستودع أكبر، اختر ذلك المجلد في **Root Directory** أثناء الاستيراد.
+> If the site lives in a subfolder of a larger repository, select that folder as the **Root Directory** during import.
 
-## النشر الاختياري بـ Vercel CLI
+## Optional Vercel CLI deploy
 
 ```bash
 npm i -g vercel
@@ -70,23 +70,20 @@ vercel
 vercel --prod
 ```
 
-الأمر الأول يربط المجلد بمشروع Vercel بعد تسجيل الدخول، والثاني ينشر نسخة الإنتاج.
+## Updating the download link
 
-## تحديث رابط التحميل
+The download button currently points to the **2.4.6** APK on Google Drive. For a new release:
 
-زر التحميل يشير حاليًا إلى APK إصدار **2.4.6** على Google Drive. عند صدور إصدار جديد:
+1. Find the current Drive link in `index.html` and replace it in the download buttons and JSON-LD data.
+2. Update the visible version number in the download section.
+3. If the app UI changed, regenerate `assets.js` from new WebP screenshots as data URIs; do not add binary image files to the repository.
+4. Push to GitHub and Vercel redeploys automatically.
 
-1. ابحث في `index.html` عن رابط Drive الحالي واستبدله في مواضع التحميل وبيانات JSON-LD.
-2. حدّث رقم الإصدار الظاهر في قسم التحميل.
-3. إذا تغيرت واجهة التطبيق، أعد توليد `assets.js` من صور WebP الجديدة كـ data URIs، ولا تضف ملفات صور ثنائية إلى المستودع.
-4. ادفع التعديل إلى GitHub، وسيعيد Vercel النشر تلقائيًا.
+When Nexora ships on Google Play, replace the APK link with the store link and update the manual-install copy.
 
-عند النشر على Google Play لاحقًا، استبدل رابط APK برابط المتجر وحدّث نص التثبيت اليدوي.
+## Notes
 
-## ملاحظات
-
-- المحاكاة توضيحية لطريقة عمل Nexora، وليست قياسًا لاستهلاك جهاز الزائر.
-- لا يذكر الموقع تحديد السرعة لأن المنتج الحالي يعتمد **BLOCK فقط**.
-- لا توجد متغيرات بيئة أو مفاتيح أو خدمات خارجية مطلوبة لتشغيل الموقع.
-
-- صور Open Graph/Twitter لا تستخدم data URIs لأن منصات المشاركة لا تقرأها بثبات؛ أضف صورة مشاركة مستضافة برابط مطلق بعد النشر إذا احتجتها.
+- The simulator illustrates how Nexora works; it does not measure the visitor's real usage.
+- The site never mentions speed limiting: the current product is **BLOCK only**.
+- No environment variables, keys, or external services are required.
+- Open Graph/Twitter images do not use data URIs because sharing platforms do not read them reliably; add a hosted share image with an absolute URL after deployment if needed.

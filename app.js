@@ -11,12 +11,12 @@
     const closeMenu = () => {
       siteNav.classList.remove("is-open");
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "فتح القائمة");
+      menuButton.setAttribute("aria-label", "Open menu");
     };
     menuButton.addEventListener("click", () => {
       const open = siteNav.classList.toggle("is-open");
       menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
     $$("a", siteNav).forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => {
@@ -90,7 +90,7 @@
       const [hourText, minuteText] = value.split(":");
       const hour = Number(hourText);
       const minute = Number(minuteText);
-      const period = hour < 12 ? "ص" : "م";
+      const period = hour < 12 ? "AM" : "PM";
       const displayHour = hour % 12 || 12;
       return `${displayHour}:${String(minute).padStart(2, "0")} ${period}`;
     };
@@ -115,39 +115,39 @@
       todayMeter.style.width = `${Math.min(100, (usedTodayMB / dailyMB) * 100)}%`;
       dailyShare.textContent = `${share.toFixed(1)}%`;
       shareMeter.style.width = `${share}%`;
-      coverage.textContent = coveredDays >= 30 ? "30 يوم أو أكثر" : `${coveredDays} يوم`;
+      coverage.textContent = coveredDays >= 30 ? "30+ days" : `${coveredDays} days`;
       householdTotal.textContent = formatGB(monthlyGB * memberCount);
       renewalLabel.textContent = formatTime(renewal.value || "00:00");
       ring.style.setProperty("--progress", String(remaining));
-      ring.setAttribute("aria-label", `متبقي ${remaining} بالمئة من الحد اليومي`);
+      ring.setAttribute("aria-label", `${remaining} percent of the daily limit remaining`);
       ring.classList.toggle("is-blocked", exhausted && network === "home");
 
       statusPill.className = "status-pill";
       if (exhausted && network === "home") {
         statusPill.classList.add("is-blocked");
         statusPill.innerHTML = "<i></i> BLOCKED";
-        statusTitle.textContent = "الكوتا اليومية خلصت";
-        message.textContent = `انت على واي فاي البيت، فالـ VPN المحلي حاظر الإنترنت لحد التجديد الساعة ${formatTime(renewal.value || "00:00")}.`;
+        statusTitle.textContent = "Daily quota is empty";
+        message.textContent = `You are on home Wi-Fi, so the local VPN is blocking the internet until renewal at ${formatTime(renewal.value || "00:00")}.`;
       } else if (exhausted) {
         statusPill.classList.add("is-released");
         statusPill.innerHTML = "<i></i> RELEASED";
-        statusTitle.textContent = "الحظر واقف بره البيت";
+        statusTitle.textContent = "Block is off outside the home";
         message.textContent = network === "data"
-          ? "الكوتا اليومية خالصة، بس بيانات الموبايل لا تتحسب عليها والحظر واقف، فالإنترنت شغال."
-          : "الكوتا اليومية خالصة، بس دي شبكة تانية غير شبكة البيت، فالحظر واقف والإنترنت شغال.";
+          ? "The daily quota is empty, but mobile data does not count against it and the block is off, so the internet works."
+          : "The daily quota is empty, but this is not your home network, so the block is off and the internet works.";
       } else if (remaining <= 20) {
         statusPill.innerHTML = "<i></i> WARNING";
-        statusTitle.textContent = "قربت تخلص كوتا النهارده";
+        statusTitle.textContent = "Almost out of today’s quota";
         message.textContent = network === "home"
-          ? `متبقي ${remaining}% من الحد اليومي. Nexora ينبهك قبل ما توصل للحظر.`
-          : "انت بره شبكة البيت، فالاستهلاك الحالي لا يقلل كوتا البيت.";
+          ? `${remaining}% of the daily limit is left. Nexora warns you before you hit the block.`
+          : "You are off the home network, so current usage does not reduce your home quota.";
       } else {
         statusPill.classList.add("is-active");
         statusPill.innerHTML = "<i></i> ACTIVE";
-        statusTitle.textContent = "الكوتا شغالة";
+        statusTitle.textContent = "Quota is active";
         message.textContent = network === "home"
-          ? "على شبكة البيت والكوتا متاحة، الإنترنت شغال طبيعي والعدّ شغال."
-          : "بره شبكة البيت، الإنترنت شغال والاستهلاك لا يتحسب من كوتا البيت.";
+          ? "On the home network with quota available — internet and counting are both running normally."
+          : "Off the home network — the internet works and usage does not count against your home quota.";
       }
     };
 
@@ -157,7 +157,7 @@
       if (selectedNetwork() === "home") {
         usedTodayMB += 250;
       } else {
-        message.textContent = "نزّلت 250 MB بره شبكة البيت، فلم تُخصم من كوتا البيت.";
+        message.textContent = "You downloaded 250 MB off the home network, so nothing was deducted from your home quota.";
         return;
       }
       renderSimulator();
@@ -165,7 +165,7 @@
     $("#renew-demo")?.addEventListener("click", () => {
       usedTodayMB = 0;
       renderSimulator();
-      message.textContent = `وصل وقت التجديد ${formatTime(renewal.value || "00:00")}، الحد اليومي رجع والحظر اتحرر تلقائيًا. الكوتا الشهرية لم تتصفر.`;
+      message.textContent = `Renewal time ${formatTime(renewal.value || "00:00")} arrived — the daily limit is back and the block released automatically. The monthly quota was not reset.`;
     });
     form.addEventListener("reset", () => {
       usedTodayMB = 0;
@@ -177,40 +177,40 @@
   // Phone screenshot tabs
   const screens = [
     {
-      id: "welcome", image: window.NEXORA_ASSETS.welcome, alt: "شاشة بداية Nexora",
-      title: "بداية سريعة وواضحة",
-      text: "أنشئ غرفة جديدة أو ادخل غرفة موجودة، والصلاحيات في مكان واحد واضح من أول مرة.",
-      points: ["إنشاء أو دخول في خطوة واحدة", "درع الصلاحيات في زاوية ثابتة", "شرح مختصر لطريقة العمل"]
+      id: "welcome", image: window.NEXORA_ASSETS.welcome, alt: "Nexora welcome screen",
+      title: "A fast, clear start",
+      text: "Create a new room or join an existing one, with every permission in one clear place from the first open.",
+      points: ["Create or join in one step", "Permissions shield in a fixed corner", "A short explanation of how it works"]
     },
     {
-      id: "admin", image: window.NEXORA_ASSETS.admin, alt: "لوحة تحكم أدمن Nexora",
-      title: "الأدمن شايف الصورة كاملة",
-      text: "الغرفة والأعضاء والطلبات والاستهلاك في لوحة واحدة، مع كوتا خاصة للأدمن نفسه.",
-      points: ["5 تبويبات منظمة", "طلبات الانضمام منفصلة عن الأعضاء", "كود وQR لدعوة الأعضاء"]
+      id: "admin", image: window.NEXORA_ASSETS.admin, alt: "Nexora admin dashboard",
+      title: "The admin sees the full picture",
+      text: "Room, members, requests, and usage in one dashboard — with the admin’s own quota enforced too.",
+      points: ["Five organized tabs", "Join requests separate from members", "Code and QR to invite members"]
     },
     {
-      id: "member", image: window.NEXORA_ASSETS.member, alt: "شاشة كوتا عضو Nexora",
-      title: "العضو عارف باقي له قد إيه",
-      text: "حلقة كوتا واضحة، استهلاك اليوم، التحميل والرفع، ووقت التجديد من غير لف ودوران.",
-      points: ["المتبقي بالنسبة والجيجا", "تنبيه لو الصلاحيات ناقصة", "حالة الشبكة والحظر بوضوح"]
+      id: "member", image: window.NEXORA_ASSETS.member, alt: "Nexora member quota screen",
+      title: "Members know what is left",
+      text: "A clear quota ring, today’s usage, download and upload, and the renewal time — no digging around.",
+      points: ["Remaining shown as percent and GB", "Alert if permissions are missing", "Network and block status, clearly shown"]
     },
     {
-      id: "usage", image: window.NEXORA_ASSETS.usage, alt: "شاشة إحصائيات استخدام Nexora",
-      title: "أرقام تساعدك تقرر",
-      text: "استخدام يومي وشهري، متوسط آخر 7 أيام، ورسم واضح يبين الاستهلاك رايح فين.",
-      points: ["تحميل ورفع منفصلين", "متوسط يومي وتوقع النفاد", "حد يومي داخل الكوتا الشهرية"]
+      id: "usage", image: window.NEXORA_ASSETS.usage, alt: "Nexora usage statistics screen",
+      title: "Numbers that help you decide",
+      text: "Daily and monthly usage, a 7-day average, and a clear chart showing where the data goes.",
+      points: ["Download and upload separated", "Daily average and end-date forecast", "Daily limit inside the monthly quota"]
     },
     {
-      id: "qr", image: window.NEXORA_ASSETS.qr, alt: "شاشة الدخول إلى Nexora برمز QR",
-      title: "دخول الغرفة في ثواني",
-      text: "امسح QR من موبايل الأدمن وادخل، أو استخدم الكود المكتوب لو الكاميرا مش متاحة.",
-      points: ["توليد ومسح QR محليًا", "إذن الكاميرا وقت المسح فقط", "موافقة الأدمن قبل التفعيل"]
+      id: "qr", image: window.NEXORA_ASSETS.qr, alt: "Nexora QR join screen",
+      title: "Join a room in seconds",
+      text: "Scan the QR from the admin’s phone and join, or use the typed code if the camera is unavailable.",
+      points: ["QR generated and scanned locally", "Camera permission only while scanning", "Admin approval before activation"]
     },
     {
-      id: "settings", image: window.NEXORA_ASSETS.settings, alt: "شاشة إعدادات Nexora",
-      title: "إعدادات من غير زحمة",
-      text: "الصلاحيات فوق، وبعدها الغرفة والتنبيهات والإنفاذ وشبكة البيت والنسخ الاحتياطي.",
-      points: ["Permissions في المقدمة", "تحكم حقيقي في كل خيار", "منطقة خطر واضحة للإجراءات الحساسة"]
+      id: "settings", image: window.NEXORA_ASSETS.settings, alt: "Nexora settings screen",
+      title: "Settings without the clutter",
+      text: "Permissions first, then room, notifications, enforcement, home network, and backup.",
+      points: ["Permissions up front", "Real control over every option", "A clear danger zone for sensitive actions"]
     }
   ];
 
@@ -268,8 +268,8 @@
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => selectScreen(index));
       tab.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") selectScreen(index + 1, true);
-        if (event.key === "ArrowRight") selectScreen(index - 1, true);
+        if (event.key === "ArrowRight") selectScreen(index + 1, true);
+        if (event.key === "ArrowLeft") selectScreen(index - 1, true);
         if (event.key === "Home") selectScreen(0, true);
         if (event.key === "End") selectScreen(screens.length - 1, true);
       });
