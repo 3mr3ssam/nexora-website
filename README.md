@@ -11,11 +11,11 @@ Completely redesigned English (LTR) product website for **Nexora**, the Android 
 
 ## Download
 
-All download buttons point to `/download/nexora-1.0.1.apk`, rewritten in `vercel.json` to the GitHub Release asset:
+All download buttons point to `/download/nexora-1.0.2.apk`, rewritten in `vercel.json` to the GitHub Release asset:
 
-https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.1/nexora-1.0.1.apk
+https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.2/nexora-1.0.2.apk
 
-Version shown everywhere is **1.0.1**.
+Version shown everywhere is **1.0.2**.
 
 ## Files
 
