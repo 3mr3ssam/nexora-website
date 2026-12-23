@@ -36,8 +36,8 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/download/nexora-1.0.0.apk",
-      "destination": "https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.0/nexora-1.0.0.apk"
+      "source": "/download/nexora-1.0.1.apk",
+      "destination": "https://github.com/3mr3ssam/nexora-website/releases/download/v1.0.1/nexora-1.0.1.apk"
     }
   ]
 }
